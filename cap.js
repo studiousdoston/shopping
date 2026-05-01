@@ -2,8 +2,8 @@
 
  DEFINE      CALL
  callback    function
- async       then/catch
- promise     then/catch
+ async       then/catch & async/await
+ promise     then/catch & async/await
 
  */
 
@@ -30,21 +30,21 @@
 
 
  async function division(a ,b){
-    return new Promise((resolve, reject) =>{
-        if (b===0){
-            reject("Not divisable by zero");
-        }else{
-            setTimeout(()=>{
-                resolve(a%b);
-            }, 2000)    
-        }
-    })
-   
+    if (b===0){
+        throw new Error("Not divisable by zero");
+    }else{
+            return a%b;
+    }
  }
- division(10,3).then(data => {
-    console.log("RESULT:", data)
-    console.log("....!")
- }).catch(err =>{
-    console.log("ERROR:", err)
 
- })
+ async function run(){
+    let res = await division(10,3);
+    console.log("RESULT 1", res);
+
+    let res2 = await division(10,4);
+    console.log("RESULT 2", res2);
+
+    let res3= await division(20,7);
+    console.log("RESULT 3", res3);
+ }
+ run()
